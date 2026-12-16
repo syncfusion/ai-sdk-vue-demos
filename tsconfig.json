@@ -1,0 +1,48 @@
+{
+  "compilerOptions": {
+    "outDir": "./built/",
+    "sourceMap": true,
+    "strict": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ES2022",
+    "experimentalDecorators": true,
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@sample-browser/source": [
+        ".sample-browser/source"
+      ],
+      "@sample-browser/license": [
+        ".sample-browser/license"
+      ],
+      "@syncfusion/ai-core": [
+        ".sample-browser/ai-core"
+      ],
+      "@syncfusion/ai-core/ui": [
+        ".sample-browser/ai-core-ui"
+      ],
+      "@syncfusion/ai-core/router": [
+        ".sample-browser/ai-core-router"
+      ],
+      "@syncfusion/ai-contract": [
+        ".sample-browser/ai-contract"
+      ],
+      "@syncfusion/ai-diagnostics": [
+        ".sample-browser/ai-diagnostics"
+      ],
+      "@syncfusion/ai-governance": [
+        ".sample-browser/ai-governance"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue"
+  ]
+}
