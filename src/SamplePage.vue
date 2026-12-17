@@ -24,6 +24,8 @@ const animation = { previous: { effect: 'None' as const }, next: { effect: 'None
 const desktopQuery = window.matchMedia('(min-width: 901px)');
 const desktop = ref(desktopQuery.matches);
 const connection = shallowRef(getConnection());
+// Bumped on every connection change: the notice reads plain module state (proxy reachable, check done), which Vue cannot track.
+const connectionVersion = ref(0);
 const overlayOpen = ref(false);
 const tabs = computed(() => tabsFor(props.route.sample));
 const items = computed(() => tabs.value.map((tab) => ({
@@ -39,6 +41,7 @@ const active = computed<SampleTab>(() => {
   return requested === 'options' && desktop.value ? lastTab : requested;
 });
 const notice = computed(() => {
+  void connectionVersion.value;
   const reachable = isProxyReachable();
   return {
     reachable,
@@ -97,7 +100,9 @@ function onKey(event: KeyboardEvent) {
 let stopConnection: (() => void) | undefined;
 onMounted(() => {
   if (props.route.tab === 'demo') currentSub = props.route.sub;
-  stopConnection = onConnectionChange(() => { connection.value = { ...getConnection() }; });
+  const sync = () => { connection.value = { ...getConnection() }; connectionVersion.value++; };
+  stopConnection = onConnectionChange(sync);
+  sync(); // the first check may have finished before this page mounted
   desktopQuery.addEventListener('change', onDesktopChange);
   document.addEventListener('pointerdown', onOutside, true);
   document.addEventListener('keydown', onKey);
