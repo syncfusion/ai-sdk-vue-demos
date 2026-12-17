@@ -1,0 +1,8 @@
+dist/
+node_modules/
+.sample-browser/
+package-lock.json
+*.log
+.DS_Store
+.env
+.env.local

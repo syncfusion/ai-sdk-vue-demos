@@ -1,0 +1,58 @@
+{
+  "name": "ai-sdk-vue-demos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Syncfusion AI SDK samples for Vue",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --max_old_space_size=4096 node_modules/@vue/cli-service/bin/vue-cli-service.js serve",
+    "build": "node --max_old_space_size=4096 node_modules/@vue/cli-service/bin/vue-cli-service.js build --mode production",
+    "preview": "node server/preview.mjs dist",
+    "prepare:browser": "node scripts/prepare-browser.mjs",
+    "predev": "npm run prepare:browser",
+    "prebuild": "npm run prepare:browser",
+    "typecheck": "npm run prepare:browser && vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "@syncfusion/ai-contract": "*",
+    "@syncfusion/ai-core": "*",
+    "@syncfusion/ai-diagnostics": "*",
+    "@syncfusion/ai-governance": "*",
+    "@syncfusion/ai-providers": "*",
+    "@syncfusion/ej2-barcode-generator": "*",
+    "@syncfusion/ej2-base": "*",
+    "@syncfusion/ej2-buttons": "*",
+    "@syncfusion/ej2-charts": "*",
+    "@syncfusion/ej2-dropdowns": "*",
+    "@syncfusion/ej2-inputs": "*",
+    "@syncfusion/ej2-interactive-chat": "*",
+    "@syncfusion/ej2-material3-theme": "*",
+    "@syncfusion/ej2-navigations": "*",
+    "@syncfusion/ej2-popups": "*",
+    "@syncfusion/ej2-splitbuttons": "*",
+    "@syncfusion/ej2-vue-barcode-generator": "*",
+    "@syncfusion/ej2-vue-base": "*",
+    "@syncfusion/ej2-vue-buttons": "*",
+    "@syncfusion/ej2-vue-charts": "*",
+    "@syncfusion/ej2-vue-dropdowns": "*",
+    "@syncfusion/ej2-vue-inputs": "*",
+    "@syncfusion/ej2-vue-interactive-chat": "*",
+    "@syncfusion/ej2-vue-navigations": "*",
+    "@syncfusion/ej2-vue-popups": "*",
+    "@syncfusion/ej2-vue-splitbuttons": "*",
+    "vue": "^3.5.10",
+    "vue-router": "^4.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vue/cli-plugin-babel": "~5.0.8",
+    "@vue/cli-plugin-typescript": "~5.0.8",
+    "@vue/cli-service": "~5.0.8",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.3",
+    "vue-tsc": "^3.2.0"
+  }
+}
