@@ -3038,6 +3038,21 @@ bk-a2ui-surface svg [id*='_Series_0_Point_']:not(text) {
 .wf-trace .e-agenttrace-row:last-child {
   border-block-end: 0;
 }
+.wf-trace .e-agenttrace-toggle.e-btn {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.wf-trace .e-agenttrace-toggle.e-btn .e-btn-icon,
+.wf-trace .e-agenttrace-toggle.e-btn svg {
+  margin: 0;
+  display: block;
+}
 .wf-trace__title {
   margin: 0;
   font-size: 16px;
@@ -4885,7 +4900,7 @@ bk-a2ui-surface svg [id*='_Series_0_Point_']:not(text) {
   display: flex;
   gap: 12px;
   overflow-x: auto;
-  padding: 2px 2px 8px;
+  padding: 6px 6px 10px;
   scroll-snap-type: x proximity;
 }
 .bk-recipient {

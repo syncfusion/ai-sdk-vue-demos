@@ -274,7 +274,7 @@ export function createSummary(opts: { stop?: () => void; review?: () => void } =
       else if (stepModels[1].status === 'Active') setStep(1, 'declined', 'Stopped');
       setStep(
         2,
-        result === 'completed' && answered ? 'done' : result === 'failed' ? 'declined' : 'pending',
+        result === 'completed' && answered ? 'done' : result === 'failed' ? 'declined' : result === 'stopped' ? 'skipped' : 'pending',
         result === 'stopped' ? 'Stopped' : ''
       );
       setStatus(result);

@@ -140,7 +140,13 @@ export function createPages(bank: Bank, go: (page: PageId | 'assistant') => void
     const paintTiles = (): void =>
       tiles
         .querySelectorAll('button')
-        .forEach((b) => b.setAttribute('aria-checked', String(b.dataset.id === selectedContact)));
+        .forEach((b, i, all) => {
+        const on = b.dataset.id === selectedContact;
+        b.setAttribute('aria-checked', String(on));
+        // Roving tabindex: the chosen tile (or the first, when none is chosen) is the one Tab stops on.
+        const stop = on || (i === 0 && ![...all].some((t) => t.dataset.id === selectedContact));
+        b.tabIndex = stop ? 0 : -1;
+      });
     const fresh = h('button', 'bk-recipient', null, { type: 'button', role: 'radio', 'data-id': '' });
     fresh.append(
       h('span', 'bk-recipient__add', '+', { 'aria-hidden': 'true' }),
@@ -180,6 +186,20 @@ export function createPages(bank: Bank, go: (page: PageId | 'assistant') => void
     amount.value = draft.amount;
     note.value = draft.note;
     paintTiles();
+    // Arrow keys move the choice along the row (radio-group pattern); Tab leaves the group for the form fields.
+    tiles.addEventListener('keydown', (e: KeyboardEvent) => {
+      const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      const all = [...tiles.querySelectorAll<HTMLButtonElement>('button[data-id]')];
+      const at = all.findIndex((t) => t === document.activeElement);
+      if (at < 0 || !(e.key in keys || e.key === 'Home' || e.key === 'End')) return;
+      e.preventDefault();
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : Math.min(all.length - 1, Math.max(0, at + keys[e.key]));
+      selectedContact = all[next].dataset.id ?? '';
+      status.textContent = '';
+      paintRecipient(false);
+      paintTiles();
+      all[next].focus();
+    });
     tiles.addEventListener('click', (e) => {
       const tile = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-id]');
       if (!tile) return;
