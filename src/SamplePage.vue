@@ -97,6 +97,11 @@ function onKey(event: KeyboardEvent) {
   optionsButton.value?.focus();
 }
 
+function onApplied() {
+  overlayOpen.value = false;
+  optionsButton.value?.focus();
+}
+
 let stopConnection: (() => void) | undefined;
 onMounted(() => {
   if (props.route.tab === 'demo') currentSub = props.route.sub;
@@ -106,6 +111,7 @@ onMounted(() => {
   desktopQuery.addEventListener('change', onDesktopChange);
   document.addEventListener('pointerdown', onOutside, true);
   document.addEventListener('keydown', onKey);
+  document.addEventListener('sample-options-applied', onApplied);
   overlayOpen.value = props.route.tab === 'options' && desktop.value;
   queueMicrotask(() => {
     if (removed) return;
@@ -120,6 +126,7 @@ onBeforeUnmount(() => {
   desktopQuery.removeEventListener('change', onDesktopChange);
   document.removeEventListener('pointerdown', onOutside, true);
   document.removeEventListener('keydown', onKey);
+  document.removeEventListener('sample-options-applied', onApplied);
   const mounted = session;
   if (mounted) queueMicrotask(() => mounted.destroy());
 });

@@ -197,6 +197,8 @@ export function renderOptions(options: SampleOptions): { element: HTMLElement; d
     }
     options.apply(values);
     status.textContent = 'Applied. The next request uses these settings; the conversation is unchanged.';
+    // The Settings overlay (desktop) closes on this; on narrow screens Settings is a tab and stays.
+    form.dispatchEvent(new CustomEvent('sample-options-applied', { bubbles: true }));
   });
   // A new value in the provider connection dialog replaces the one in the fields that follow it, and applies at once.
   const stopFollowing = onModelOptionsChange(() => {
