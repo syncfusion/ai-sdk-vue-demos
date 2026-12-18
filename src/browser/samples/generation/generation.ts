@@ -16,19 +16,19 @@ export const ACTIVE_INSTRUCTIONS = 'You are a concise assistant. Always answer i
 export const STARTER_PROMPTS: readonly { id: string; label: string; prompt: string }[] = [
   {
     id: 'summary-code',
-    label: 'Summarize streaming, with a code example',
+    label: 'Summarize a failed deployment, with a rollback command',
     prompt:
-      'Generate a concise technical summary of streaming in the Syncfusion AI SDK and include a relevant code example.'
+      'Write a concise incident summary for a failed checkout-service deployment on Kubernetes, and include the kubectl command to roll it back.'
   },
   {
     id: 'flow-diagram',
-    label: 'Show how a streamed run ends, as a diagram',
-    prompt: 'Generate a process summary of how a streamed run ends and represent it as a Mermaid flow diagram.'
+    label: 'Show an order from checkout to delivery, as a diagram',
+    prompt: 'Generate a process summary of how an online order moves from checkout to delivery, including a payment failure and a refund, and represent it as a Mermaid flow diagram.'
   },
   {
     id: 'table-summary',
-    label: 'Compare run and runStreaming in a table',
-    prompt: 'Generate a content summary comparing run and runStreaming, represented in table format.'
+    label: 'Compare shipping options in a table',
+    prompt: 'Generate a content summary comparing standard, express and same-day shipping for an online store, represented in table format with price, delivery time and best use.'
   }
 ];
 
