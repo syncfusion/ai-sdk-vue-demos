@@ -79,6 +79,8 @@ export function renderOptions(options: SampleOptions): { element: HTMLElement; d
   interface Control {
     get(): string;
     set(value: string): void;
+    /** What the user sees now (the typed text for a number), so a change shows before the field is committed. */
+    text(): string;
     destroy(): void;
   }
   const inputs = new Map<string, Control>();
@@ -89,6 +91,8 @@ export function renderOptions(options: SampleOptions): { element: HTMLElement; d
   form.append(fieldsHost);
 
   const helps = new Map<string, { element: HTMLElement; base: string | undefined }>();
+  // Apply is enabled only while a field differs from the last applied (or initial) values.
+  let refresh = (): void => {};
   for (const f of fields) {
     const wrap = createElement('div', { className: 'opt-field' });
     const id = `opt-${f.id}`;
@@ -107,11 +111,13 @@ export function renderOptions(options: SampleOptions): { element: HTMLElement; d
         format: f.step < 1 ? 'n1' : 'n0',
         decimals: f.step < 1 ? 1 : 0,
         showSpinButton: true,
-        cssClass: 'e-outline'
+        cssClass: 'e-outline',
+        change: () => refresh()
       });
       const box = mounted.instance;
       control = {
         get: () => (box.value === null || box.value === undefined ? '' : String(box.value)),
+        text: () => box.element.value,
         set: (v) => {
           box.value = Number(v);
         },
@@ -123,17 +129,20 @@ export function renderOptions(options: SampleOptions): { element: HTMLElement; d
         fields: { text: 'text', value: 'value' },
         value: f.default,
         enabled: !f.disabled,
-        cssClass: 'e-outline'
+        cssClass: 'e-outline',
+        change: () => refresh()
       });
       const list = mounted.instance;
       control = {
         get: () => String(list.value ?? ''),
+        text: () => String(list.value ?? ''),
         set: (v) => {
           list.value = v;
         },
         destroy: mounted.destroy
       };
     }
+    wrap.addEventListener('input', () => refresh());
     inputs.set(f.id, control);
     const base = f.type === 'select' && f.note ? f.note : f.help;
     const help = createElement('p', {
@@ -161,6 +170,12 @@ export function renderOptions(options: SampleOptions): { element: HTMLElement; d
   const footer = createElement('div', { className: 'opt-footer' });
   footer.append(status, actions);
   form.append(footer);
+  const snapshot = (): string => fields.map((f) => inputs.get(f.id)!.text()).join('\u0001');
+  let applied = snapshot();
+  refresh = () => {
+    apply.disabled = snapshot() === applied;
+  };
+  refresh();
 
   reset.addEventListener('click', () => {
     for (const f of fields) inputs.get(f.id)!.set(String(f.default));
@@ -168,6 +183,7 @@ export function renderOptions(options: SampleOptions): { element: HTMLElement; d
       e.textContent = '';
     });
     status.textContent = 'Defaults restored. Press Apply to use them.';
+    refresh();
   });
   /** The value of every field, or undefined when one is out of range (its error is then shown). */
   const collect = (): OptionValues | undefined => {
@@ -190,12 +206,15 @@ export function renderOptions(options: SampleOptions): { element: HTMLElement; d
   };
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (apply.disabled) return;
     const values = collect();
     if (!values) {
       status.textContent = '';
       return;
     }
     options.apply(values);
+    applied = snapshot();
+    refresh();
     status.textContent = 'Applied. The next request uses these settings; the conversation is unchanged.';
     // The Settings overlay (desktop) closes on this; on narrow screens Settings is a tab and stays.
     form.dispatchEvent(new CustomEvent('sample-options-applied', { bubbles: true }));
@@ -213,8 +232,10 @@ export function renderOptions(options: SampleOptions): { element: HTMLElement; d
     const values = collect();
     if (values) {
       options.apply(values);
+      applied = snapshot();
       status.textContent = 'Updated from the provider connection settings.';
     }
+    refresh();
   });
   return {
     element: form,
