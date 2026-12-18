@@ -22,7 +22,7 @@ import { PROVIDER_KINDS, liveModel, withOptions } from '../../sdk/model-mode';
 export type FailureMode = 'fail503' | 'fail429' | 'recover429' | 'slow' | 'midstream' | 'toolStarted' | 'localCloud';
 
 /** The request every test sends. It is fixed text, not a chat box. Plain words, so anyone can judge the answer. */
-export const PROMPT = 'Explain cloud computing in simple terms.';
+export const PROMPT = 'Draft a polite reply to a customer whose order arrived late, and offer a refund or a replacement.';
 
 /** Attempts per model call, the first included. 1 means no retry. Bounded: there is no unbounded retry. */
 export const RETRY = { maxAttempts: 1, initialDelayMs: 450, maxDelayMs: 2000, jitter: 'none' as const };

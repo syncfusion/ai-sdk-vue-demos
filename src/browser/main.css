@@ -992,7 +992,7 @@ body {
 
 /* ---------- AI Workflow: banking app ---------- */
 /* The shell fills the page card edge to edge, so the rail's icons sit the same distance from the card edge and from the divider. */
-/* Light only, like the rest of the sample browser: the AssistView theme here is Fluent 2 light. */
+/* Light only, like the rest of the samples: the AssistView theme here is Fluent 2 light. */
 
 /* The shell is the one card: the AssistView draws no frame of its own, and its chat list matches the rail instead of a grey block. */
 .bk-card {

@@ -6,7 +6,7 @@ second), **Stop** and **Run again**. It does not use AI Assist View.
 Files in this folder:
 
 - `generation.ts`: the runner (`SfRunner`), the Settings tab fields and the three starter prompt chips (edit `STARTER_PROMPTS`)
-- `generation-runtime.ts`: connects the panel and the options to the sample browser
+- `generation-runtime.ts`: connects the panel and the options to the samples
 - `stream-panel.ts`: the status strip, the prompt and answer, and the row of prompt chips
 - `stream-metrics.ts`: token estimates and the numbers read from the finished run record
 - `answer-render.ts`: Markdown for streamed text, built from DOM text nodes (model output is never parsed as HTML)

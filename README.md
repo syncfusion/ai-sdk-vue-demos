@@ -1,6 +1,6 @@
 # Syncfusion AI SDK demos for Vue
 
-A sample browser that shows how to use the Syncfusion AI SDK in a Vue app. Each sample runs against a live AI provider that you connect with your own key.
+Samples that show how to use the Syncfusion AI SDK in a Vue app. Each sample runs against a live AI provider that you connect with your own key.
 
 > **Upcoming release:** the AI SDK packages (`@syncfusion/ai-contract`, `@syncfusion/ai-core`, `@syncfusion/ai-diagnostics`, `@syncfusion/ai-governance` and `@syncfusion/ai-providers`) come with the upcoming public release. Until they are published to npm, `npm install` fails with a 404 error for these packages.
 

@@ -26,4 +26,4 @@ async function serve(request, response) {
   if (request.method === 'HEAD') return response.end();
   createReadStream(file).on('error', () => response.destroy()).pipe(response);
 }
-server.listen(port, '127.0.0.1', () => console.log(`Sample Browser is available at http://127.0.0.1:${port}/`));
+server.listen(port, '127.0.0.1', () => console.log(`Samples are available at http://127.0.0.1:${port}/`));
