@@ -3,7 +3,7 @@ import { findSample } from './samples';
 import { isTab, normalizeTab, replaceRoute } from './router';
 import type { Route, SampleTab } from './router';
 
-export const TITLE = 'Syncfusion AI SDK Sample Browser';
+export const TITLE = 'Syncfusion AI SDK Vue Samples';
 export const TAB_LABELS: Record<SampleTab, string> = {
   app: 'App', demo: 'Demo', code: 'Code', api: 'API', options: 'Settings', timeline: 'Run timeline'
 };

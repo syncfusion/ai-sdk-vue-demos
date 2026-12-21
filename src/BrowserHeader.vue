@@ -19,13 +19,13 @@ function selectTheme({ item }: MenuEventArgs) {
 
 <template>
   <header class="app-header">
-    <a class="app-header__brand" href="#/" aria-label="Syncfusion AI SDK Sample Browser, home">
+    <a class="app-header__brand" href="#/" aria-label="Syncfusion AI SDK Vue Samples, home">
       <svg viewBox="0 0 320 320" class="app-logo" aria-hidden="true">
         <rect v-for="([x,y], index) in logoRects" :key="index" :x="x" :y="y" width="70" height="70" class="app-logo__navy" />
         <rect x="186" y="143" width="70" height="70" class="app-logo__orange" />
         <polygon points="248,20 303,67 256,121 202,74" class="app-logo__orange" />
       </svg>
-      <span class="app-header__product">AI SDK Sample Browser</span>
+      <span class="app-header__product">AI SDK Vue Samples</span>
     </a>
     <DropDownButtonComponent type="button" aria-label="Theme" title="Theme" :content="themeMarkup"
       css-class="app-header__button app-theme-menu" :items="themeItems" :enable-html-sanitizer="false"

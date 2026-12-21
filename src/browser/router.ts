@@ -2,7 +2,7 @@
  * Hash-based routing (`#/generation/source`).
  *
  * Hash routing keeps the app deployable as static files under any sub-path and
- * survives a full page reload on a deep link, which the sample browser relies on.
+ * survives a full page reload on a deep link, which the samples relies on.
  */
 const ROUTE_PREFIX = '#/';
 
