@@ -1,4 +1,4 @@
-import { getConnection, isProxyReachable } from '../sdk/model-mode';
+import { getConnection, isProxyReachable, ONLINE_DEMO } from '../sdk/model-mode';
 import { themeChoice } from '../theme';
 import type { ItemModel, MenuEventArgs } from '@syncfusion/ej2-splitbuttons';
 import { icon } from './icons';
@@ -19,13 +19,13 @@ export const themeContent = (): string => icon('contrast', 18).outerHTML + '<spa
 export function providerState() {
   const connection = getConnection();
   const reachable = isProxyReachable();
-  const label = connection.connected ? `${connection.provider} connected` : 'Connect AI provider';
+  const label = connection.connected ? `${connection.provider} connected` : ONLINE_DEMO ? (reachable ? 'Connecting…' : 'AI service unavailable') : 'Connect AI provider';
   const text = document.createElement('span');
   text.textContent = label;
   const start = icon(connection.connected ? 'check' : 'plug', connection.connected ? 16 : 18).outerHTML;
-  const end = connection.connected ? icon('expand_more', 16).outerHTML : '';
+  const end = connection.connected && !ONLINE_DEMO ? icon('expand_more', 16).outerHTML : '';
   return {
-    label, connected: connection.connected, disabled: !reachable,
+    label, connected: connection.connected, disabled: !reachable, online: ONLINE_DEMO,
     title: reachable ? label : 'Run the sample locally with npm start to connect a provider.',
     content: start + text.outerHTML + end
   };
