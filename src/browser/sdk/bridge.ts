@@ -47,6 +47,9 @@ export function describeFailure(record: RunRecord): string {
  * never shown (no provider payloads, credentials or stack traces reach the conversation).
  */
 export function errorCategory(raw: string): string {
+  // The demo's own limit messages are meant to be read, so they pass through.
+  const limit = raw.match(/You have reached your token limit\..*?IST\.|The demo has reached [^.]*capacity[^.]*\. Please try again [^.]*\./);
+  if (limit) return limit[0];
   if (/timeout|timed out/i.test(raw)) return 'That took too long. Please try again.';
   if (/\b429\b|rate.?limit|too many requests|quota|throttl/i.test(raw))
     return 'Provider temporarily throttled the request.';
