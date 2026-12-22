@@ -30,7 +30,8 @@ function selectTheme({ item }: MenuEventArgs) {
     <DropDownButtonComponent type="button" aria-label="Theme" title="Theme" :content="themeMarkup"
       css-class="app-header__button app-theme-menu" :items="themeItems" :enable-html-sanitizer="false"
       :before-item-render="markTheme" :select="selectTheme" />
-    <ButtonComponent type="button" :aria-label="provider.label" :title="provider.title" :disabled="provider.disabled"
+    <span v-if="provider.online" :class="['app-header__chip', { 'is-live': provider.connected }]" role="status" v-html="provider.content"></span>
+    <ButtonComponent v-else type="button" :aria-label="provider.label" :title="provider.title" :disabled="provider.disabled"
       :css-class="'e-primary app-header__provider' + (provider.connected ? ' is-connected' : '')"
       :content="provider.content" :enable-html-sanitizer="false" @click="openAiSettings()" />
   </header>
