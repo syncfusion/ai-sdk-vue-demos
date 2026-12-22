@@ -32,6 +32,8 @@ export type ObsStatus = 'running' | 'completed' | 'failed' | 'stopped';
 
 /** Everything the panels show for one run. Memory only. */
 export interface ObsRun {
+  reruns?: number;
+  rerunNote?: string;
   id: string;
   traceId: string;
   prompt: string;

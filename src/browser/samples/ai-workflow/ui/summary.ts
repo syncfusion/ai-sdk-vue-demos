@@ -153,7 +153,7 @@ export function createSummary(opts: { stop?: () => void; review?: () => void } =
       status === 'idle'
         ? '—'
         : `${toolRuns} run · ${approved} approved · ${declined} declined${expired ? ` · ${expired} expired` : ''}`;
-    tokens.textContent = haveTokens ? `${(inputTokens + outputTokens).toLocaleString('en-US')} total` : '—';
+    tokens.textContent = haveTokens ? `${(inputTokens + outputTokens).toLocaleString('en-US')} total (${inputTokens.toLocaleString('en-US')} in · ${outputTokens.toLocaleString('en-US')} out)` : '—';
     activity.status = ACTIVITY_STATUS[status];
     activity.allowStop = status === 'running' || status === 'awaiting';
     activity.waitReason = 'Approval';
