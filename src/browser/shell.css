@@ -301,6 +301,13 @@ summary:focus-visible {
   background: var(--color-success-soft);
   color: var(--color-success);
 }
+/* The status chip is as tall as the Theme button next to it. */
+.app-header .app-header__chip[role='status'] {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  border-radius: var(--radius-md);
+}
 .app-header__button {
   display: inline-flex;
   align-items: center;
@@ -3671,6 +3678,28 @@ bk-a2ui-surface svg [id*='_Series_0_Point_']:not(text) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 8px;
+}
+/* Response metrics: six equal tiles, three per row (two on a narrow card), all the same height. */
+.obs-metrics .obs-tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 12px;
+}
+@media (max-width: 560px) {
+  .obs-metrics .obs-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.obs-metrics .obs-tile {
+  align-content: start;
+  padding: 12px 14px;
+}
+.obs-metrics .obs-tile__value {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.obs-metrics .obs-ids {
+  margin-top: 12px;
 }
 .obs-tile {
   display: grid;

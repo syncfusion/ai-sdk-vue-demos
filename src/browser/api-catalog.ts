@@ -5,9 +5,10 @@
  * code instead of being kept by hand. Classes and functions have their own reference page; methods link to their
  * class page; types link to the package's type list (the reference has no per-type pages).
  */
-const UG = 'https://sf-ai-sdk-ug-docs.pages.dev/typescript';
-const page = (pkg: string, symbol: string): string => `${UG}/api/${pkg}/${symbol}/`;
-const types = (pkg: string): string => `${UG}/api/${pkg}/#types`;
+// The published guide has no per-symbol reference pages for the TypeScript SDK yet, so every entry opens the user guide.
+const GUIDE = 'https://help.syncfusion.com/ai-sdk/typescript/overview';
+const page = (_pkg: string, _symbol: string): string => GUIDE;
+const types = (_pkg: string): string => GUIDE;
 
 export interface ApiEntry {
   name: string;
@@ -42,14 +43,14 @@ export const API_CATALOG: readonly ApiEntry[] = [
   {
     name: 'runStreaming',
     type: 'Method (SfRunner)',
-    url: `${page('ai-core', 'SfRunner')}#methods`,
+    url: page('ai-core', 'SfRunner'),
     match: /\.runStreaming\(/,
     description: 'Starts a run and yields RunUpdate events (text.delta, tool.call, approval.requested, run.completed).'
   },
   {
     name: 'runStructuredStreaming',
     type: 'Method (SfRunner)',
-    url: `${page('ai-core', 'SfRunner')}#methods`,
+    url: page('ai-core', 'SfRunner'),
     match: /\.runStructuredStreaming[<(]/,
     description:
       'Streams a typed answer: partial snapshots while the JSON arrives, then one validated complete or failed update.'
@@ -64,14 +65,14 @@ export const API_CATALOG: readonly ApiEntry[] = [
   {
     name: 'run',
     type: 'Method (SfRunner)',
-    url: `${page('ai-core', 'SfRunner')}#methods`,
+    url: page('ai-core', 'SfRunner'),
     match: /[rR]unner\.run\(/,
     description: 'Starts a run and yields the RunRecord, without streaming text.'
   },
   {
     name: 'resumeStreaming',
     type: 'Method (SfRunner)',
-    url: `${page('ai-core', 'SfRunner')}#methods`,
+    url: page('ai-core', 'SfRunner'),
     match: /\.resumeStreaming\(/,
     description: 'Continues a paused run once a person approves or denies the waiting tool call.'
   },
