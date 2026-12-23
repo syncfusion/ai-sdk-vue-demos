@@ -5388,3 +5388,71 @@ bk-a2ui-surface svg [id*='_Series_0_Point_']:not(text) {
     flex: 1 0 auto;
   }
 }
+
+/* Shown from the page's own HTML until the app has loaded; the app replaces it. Fades in late, so a cached load shows no flash. */
+.boot {
+  animation: boot-in 0.2s 0.15s both;
+}
+.boot__body {
+  flex: 1;
+  display: grid;
+  gap: 16px;
+  padding: 16px 20px;
+}
+.boot__card {
+  align-content: start;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.boot__card:first-child {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .boot__body {
+    grid-template-columns: 268px minmax(0, 1fr);
+  }
+  .boot__card:first-child {
+    display: grid;
+  }
+}
+@keyframes boot-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Settings grows from its button; a copied value confirms with a small pop. */
+.sample-options-overlay {
+  transform-origin: top right;
+  animation: options-in 0.15s ease-out;
+}
+.bk-copy .e-check,
+.bk-copyall .e-check {
+  animation: copied-pop 0.25s ease-out;
+}
+@keyframes options-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes copied-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot,
+  .sample-options-overlay,
+  .bk-copy .e-check,
+  .bk-copyall .e-check {
+    animation: none;
+  }
+}
