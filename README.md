@@ -49,6 +49,4 @@ You can also connect a provider from the **Connect AI provider** button in each 
 
 ## License
 
-`npm run dev` and `npm run build` run the Gulp `hide-license` task (copied from `ej-showcase-helper`) to hide the Syncfusion license banner.
-
 The Syncfusion packages used here require a Syncfusion license. See the [Syncfusion documentation](https://help.syncfusion.com/) for how to get a license or a free trial.
