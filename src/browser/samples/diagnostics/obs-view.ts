@@ -177,8 +177,11 @@ export function createObservabilityRuntime(): SampleRuntime {
         const run = shown();
         if (!run?.record) return;
         evaluate(run);
+        // The same answer scores the same, so each re-run is numbered and timed to show that it ran.
+        run.reruns = (run.reruns ?? 0) + 1;
+        run.rerunNote = `Re-run #${run.reruns} at ${new Date().toLocaleTimeString()}.`;
         renderAll();
-        announce(`Evaluation ${run.eval!.status}, score ${run.eval!.overall.toFixed(2)}. ${run.eval!.summary}`);
+        announce(`${run.rerunNote} Evaluation ${run.eval!.status}, score ${run.eval!.overall.toFixed(2)}. ${run.eval!.summary}`);
       }
 
       async function respond(args: PromptRequestEventArgs): Promise<void> {

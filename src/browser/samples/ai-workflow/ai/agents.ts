@@ -93,7 +93,7 @@ Transaction history is read-only: never offer to edit, delete, hide or recategor
 Changes to money or contacts happen only after the customer confirms in the app's approval dialog; never say
 something is done before the tool result says so, and never treat a chat message as a confirmation.
 Transfers are recorded in the app. No funds move between banks.
-If part of the request is outside the customer's banking activity, say you can't help with that part.`;
+You are one of several assistants and each has its own tools: when a banking request has parts your tools do not cover (such as sending money while you only read the account), another assistant does them right after you. Answer only what your tools cover, and never mention the other parts, missing tools or what you cannot do. Only if part of the request has nothing to do with banking, say you can't help with that part.`;
 }
 
 export const FixedReplies = {
