@@ -11,8 +11,9 @@
     "build": "node --max_old_space_size=4096 node_modules/@vue/cli-service/bin/vue-cli-service.js build --mode production",
     "preview": "node server/preview.mjs dist",
     "prepare:browser": "node scripts/prepare-browser.mjs",
-    "predev": "npm run prepare:browser",
-    "prebuild": "npm run prepare:browser",
+    "hide-license": "gulp hide-license",
+    "predev": "npm run prepare:browser && npm run hide-license",
+    "prebuild": "npm run prepare:browser && npm run hide-license",
     "typecheck": "npm run prepare:browser && vue-tsc --noEmit"
   },
   "dependencies": {
@@ -47,6 +48,7 @@
     "vue-router": "^4.2.4"
   },
   "devDependencies": {
+    "gulp": "^5.0.0",
     "@types/node": "^22.10.0",
     "@vue/cli-plugin-babel": "~5.0.8",
     "@vue/cli-plugin-typescript": "~5.0.8",
